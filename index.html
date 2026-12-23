@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4b101d">
+  <title>Merry Quizmas!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Merry Quizmas home"><span class="brand-star">✳</span> MERRY QUIZMAS</a>
+    <span class="top-note">A little festive brainwork</span>
+  </header>
+
+  <main class="shell">
+    <section class="screen active hero-screen" id="home-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> THE MOST WONDERFUL QUIZ OF THE YEAR <span></span></div>
+        <h1>Merry<br><em>Quizmas!</em></h1>
+        <p class="hero-sub">A cozy little Christmas quiz, with a few tricky surprises tucked under the tree.</p>
+        <button class="primary-btn" id="begin-btn">Click to begin <span>↗</span></button>
+        <div class="tiny-note">5 questions · 3 levels · 1 festive champion</div>
+      </div>
+      <div class="mood-frame">
+        <div class="frame-label">A SEASON OF LITTLE JOYS</div>
+        <img src="{{ url_for('static', filename='mood-reference.webp') }}" alt="Burgundy Christmas moodboard with bows, candlelight, a cozy mug and a snowy window">
+        <div class="frame-sticker">stay<br>cozy <span>♡</span></div>
+      </div>
+      <span class="floating-star star-a">✧</span><span class="floating-star star-b">✳</span>
+    </section>
+
+    <section class="screen level-screen" id="level-screen">
+      <div class="section-kicker">PICK YOUR FESTIVE CHALLENGE</div>
+      <h2>Set Your <em>Brainpower:</em></h2>
+      <p class="section-sub">Choose your level. The Christmas spirit is doing the rest.</p>
+      <div class="level-grid">
+        <button class="level-card" data-level="warmup">
+          <span class="level-number">01 / EASY</span><span class="level-emoji">☕</span>
+          <strong>Warm-Up</strong><span class="level-desc">A gentle start, like the first sip of hot cocoa.</span>
+          <span class="level-cta">Let's go <b>↗</b></span>
+        </button>
+        <button class="level-card featured" data-level="medium">
+          <span class="level-number">02 / MEDIUM</span><span class="level-emoji">🎁</span>
+          <strong>Sweat a Little</strong><span class="level-desc">A few twists between you and the presents.</span>
+          <span class="level-cta">Challenge me <b>↗</b></span>
+        </button>
+        <button class="level-card" data-level="hard">
+          <span class="level-number">03 / HARD</span><span class="level-emoji">❄</span>
+          <strong>Total Brain Freeze</strong><span class="level-desc">For the ultimate Christmas trivia legend.</span>
+          <span class="level-cta">I'm ready <b>↗</b></span>
+        </button>
+      </div>
+      <button class="text-btn back-home" id="back-home">← Back to the beginning</button>
+    </section>
+
+    <section class="screen quiz-screen" id="quiz-screen">
+      <div class="quiz-topline">
+        <button class="text-btn" id="quit-quiz">← Levels</button>
+        <span class="quiz-level-name" id="quiz-level-name"></span>
+        <span class="question-count" id="question-count">01 / 05</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-card" id="question-card">
+        <div class="question-tag"><span>✦</span> YOUR CHRISTMAS QUESTION</div>
+        <div class="question-number" id="question-number">QUESTION 01</div>
+        <h2 id="question-text">Loading your question…</h2>
+        <div class="answer-label options-label">CHOOSE ONE ANSWER</div>
+        <div class="options-list" id="options-list" role="group" aria-label="Answer options"></div>
+        <p class="input-hint">Pick the answer you think is right.</p>
+        <div class="quiz-actions">
+          <span class="saved-note" id="saved-note">Your answer stays private until you finish.</span>
+          <button class="primary-btn" id="next-btn">Next question <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="result-screen">
+      <div class="result-sparkle">✧</div>
+      <div class="section-kicker">THE MOMENT OF TRUTH</div>
+      <h2 id="result-heading">Your festive score</h2>
+      <div class="score-orbit"><div><strong id="score-number">0</strong><span>out of 5</span></div></div>
+      <p class="score-message" id="score-message"></p>
+      <div class="review-heading"><span>THE ANSWER KEY</span><span>1 MARK EACH</span></div>
+      <div class="review-list" id="review-list"></div>
+      <div class="result-actions">
+        <button class="primary-btn" id="play-again">Play another level <span>↗</span></button>
+        <button class="text-btn" id="start-over">Back to home</button>
+      </div>
+    </section>
+  </main>
+  <footer>MADE WITH A LITTLE CHRISTMAS MAGIC <span>♡</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
