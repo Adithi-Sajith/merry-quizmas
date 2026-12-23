@@ -44,7 +44,7 @@ The API returns JSON with the score, one-mark-per-correct-answer results, and th
 - `static/script.js` — page flow, multiple-choice answers and API calls
 - `static/mood-reference.webp` — supplied visual mood reference
 
-The quiz uses typed-answer questions. The next question appears only after the user submits the previous answer. Results and the answer key are shown at the end.
+The quiz uses interactive multiple-choice questions. Each question displays four answer options, and users select their preferred answer before proceeding to the next question. Results, individual marks, and the correct answers are displayed at the end of the quiz.
 
 
 The browser submits the selected option indexes (0–3) to the POST API. The server holds the correct answers and returns the score and review.
